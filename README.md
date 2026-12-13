@@ -19,6 +19,13 @@ git clone https://github.com/ShOpenMind/dsh-plugin-peak-valley
 
 安装是 `link:` 目录：改完源码后重载插件（在插件列表里禁用再启用）或重启应用生效。需要能显示提问卡片的客户端（Web GUI / 桌面端）；没有界面的会话会自动 fail-open 继续执行。
 
+## 兼容性
+
+- **DSH**：`0.3.0-rc.1`（已验证）。`package.json` 的 `engines.dsh` 为 `^0.3.0-rc.1`：接受 0.3.0-rc.1 / 0.3.0 / 0.3.x，不接受 0.4.0。
+- **Node.js**：`>=22`（`engines.node`；桌面版自带运行时，测试在 v24.14.0 下通过）。
+
+插件只用到 Host 插件面：`agent/pre-step`、`agent.model.select()`、`agent.whenIdle()`、`agent.followup()`、`agent.session.id`、`ctx.userQuestions.ask()`、`ctx.schedule.create()`；上述面在 0.3.0-rc.1 上已按官方升级指南逐条核对，迁移细节见 `docs/DETAIL.md`。
+
 ## 配置
 
 默认值即可用。要改配置，在 profile 的补丁里给 `peak-valley` 行加 `config:`（或在包内 `cordis.patch.yml` 改完后重装）：
