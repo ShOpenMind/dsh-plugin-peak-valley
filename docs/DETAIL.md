@@ -15,6 +15,8 @@ Host 侧可选的点：
 1. 它在 `inbox.claim()` **之后**运行，而且本步的 `modelSelection` 在 waterfall **之前**就固定了。所以 pre-step 里改不了当前步的路由，只能 `agent.model.select()` 改**下一步**。
 2. 返回 `{ kind: 'reject' }` 会关闭本回合且不产生 step。被 claim 的用户消息不会写成 `user/message`，也不会被重新投递——它直接从 transcript 消失。所以「暂不进行」和「路由本地」都得自己把消息重新送回去：前者用 `ctx.schedule.create`，后者用 `agent.followup(message)`。
 
+0.4.0-rc.1 上复核：`dsh-agent/src/dispatch.ts` 的 `agentEvents` 会先把 `agent` 融进 payload 再分发；`dsh-agent-loop/src/agent.ts` 仍在 `inbox.claim()` 之后、记录 `step/start` 之前触发 `agent/pre-step`，`{ kind: 'reject' }` 仍直接结束回合且不产生 step，上述两条语义未变。
+
 ## 三次路由的时序
 
 「路由到本地模型」是唯一跨回合的操作：
@@ -72,6 +74,7 @@ Host 侧可选的点：
 7. 低谷时段发消息：不弹卡片。
 8. 定时任务在低谷投递时不弹卡片（source 为 schedule）。
 9. 取消回合（Esc）时卡片消失，不残留 pending。
+10. 针对当前安装的 DSH `0.4.0-rc.1` 另做过一次性契约验证（脚本未入库，依赖本机安装路径）：真实 cordis `Context` 挂载插件 + 真实 `dsh-agent` 的 `agentEvents('agent/pre-step')` 分发（payload 不含 `agent`，由分发层注入）+ 与 0.4.0-rc.1 服务同形状的 `userQuestions.ask` / `schedule.create` 桩，10 项通过：continue / defer / local 三条路径与请求参数、`reject` 后 `whenIdle → followup → 恢复原路由`、`model.select` 与 `schedule.create` 失败 fail-open、非高峰 / 非配置 provider / step 2 / 非人类消息放行、`ask` 失败与 `askTimeoutMs` 超时放行、fiber dispose 清理；不覆盖真实 UI 卡片渲染、真实 `UserQuestionService` / `ScheduleService` 内部实现和真实网络请求。
 
 ## 后续（未实现）
 

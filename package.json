@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-peak-valley",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "波峰波谷：DeepSeek 高峰时段提交前弹出三选一（低谷排队 / 本地模型 / 继续），低谷自动重发排队消息。",
   "type": "module",
@@ -26,7 +26,7 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "engines": {
-    "dsh": "^0.3.0-rc.1",
+    "dsh": "^0.4.0-rc.1",
     "node": ">=22"
   },
   "repository": {

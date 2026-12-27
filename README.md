@@ -21,10 +21,10 @@ git clone https://github.com/ShOpenMind/dsh-plugin-peak-valley
 
 ## 兼容性
 
-- **DSH**：`0.3.0-rc.1`（已验证）。`package.json` 的 `engines.dsh` 为 `^0.3.0-rc.1`：接受 0.3.0-rc.1 / 0.3.0 / 0.3.x，不接受 0.4.0。
+- **DSH**：`0.4.0-rc.1`（已验证）。`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`：接受 0.4.0-rc.1 / 0.4.0 / 0.4.x，不接受 0.3.x 与 0.5.0。
 - **Node.js**：`>=22`（`engines.node`；桌面版自带运行时，测试在 v24.14.0 下通过）。
 
-插件只用到 Host 插件面：`agent/pre-step`、`agent.model.select()`、`agent.whenIdle()`、`agent.followup()`、`agent.session.id`、`ctx.userQuestions.ask()`、`ctx.schedule.create()`；上述面在 0.3.0-rc.1 上已按官方升级指南逐条核对，迁移细节见 `docs/DETAIL.md`。
+插件只用到 Host 插件面：`agent/pre-step`、`agent.model.select()`、`agent.whenIdle()`、`agent.followup()`、`agent.session.id`、`ctx.userQuestions.ask()`、`ctx.schedule.create()`；上述面在 0.4.0-rc.1 上已对照安装包源码逐项核对，并用真实 cordis + `dsh-agent` 的 `agentEvents` 分发做过一次性契约验证（10 项通过，详见 `docs/DETAIL.md`）。仍为 host-only、无客户端代码、零构建。
 
 ## 配置
 
